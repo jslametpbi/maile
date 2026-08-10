@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAILE | Multi-Agent Intelligent Learning Environment</title>
+<meta name="description" content="MAILE is a multi-agent intelligent learning environment for adaptive English-language scaffolding, formative assessment, feedback, and self-regulated learning.">
+<style>
+:root{
+ --ink:#101a31;--muted:#6f7b91;--line:#e5e9f1;--paper:#fff;--soft:#f5f7fb;
+ --navy:#101c35;--blue:#6175b4;--blue2:#8ea1db;--glow:#7186c1;
+ --shadow:0 24px 70px rgba(16,28,53,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+a{text-decoration:none;color:inherit}
+::selection{background:#dbe3fb}
+
+/* LANDING */
+.landing{min-height:100vh;background:
+ radial-gradient(circle at 82% 19%,rgba(121,143,205,.22),transparent 25%),
+ radial-gradient(circle at 18% 88%,rgba(92,117,180,.12),transparent 28%),
+ linear-gradient(135deg,#f7f9fd 0%,#fff 54%,#eef2fa 100%);
+overflow:hidden}
+.landingNav{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,90px);border-bottom:1px solid rgba(229,233,241,.8);background:rgba(255,255,255,.65);backdrop-filter:blur(18px);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.brandMark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:950;font-size:21px;letter-spacing:-1px;background:linear-gradient(145deg,#263b68,#0c1528);box-shadow:8px 10px 24px rgba(16,28,53,.2),inset 2px 2px 5px rgba(255,255,255,.25)}
+.brandText b{display:block;font-size:14px;letter-spacing:.08em}.brandText small{display:block;color:#788398;font-size:10px;margin-top:3px}
+.navCta,.primary{border:0;color:#fff;background:linear-gradient(135deg,#182641,#304b80);box-shadow:0 10px 25px rgba(24,38,65,.18);font-weight:850;border-radius:12px;padding:12px 17px}
+.secondary{border:1px solid #dfe4ed;color:#26344d;background:rgba(255,255,255,.82);font-weight:800;border-radius:12px;padding:11px 16px}
+.landingHero{max-width:1380px;margin:auto;min-height:650px;padding:76px clamp(20px,6vw,90px) 55px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:35px}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:950;color:#697897}
+.heroCopy h1{font-size:clamp(48px,6vw,78px);line-height:.96;letter-spacing:-4px;margin:14px 0 24px;max-width:800px}
+.heroCopy h1 em{font-style:normal;background:linear-gradient(90deg,#52699f,#8297d2);-webkit-background-clip:text;color:transparent}
+.heroCopy p{font-size:17px;line-height:1.75;color:#69758a;max-width:700px}
+.heroActions{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 22px}
+.signalRow{display:flex;flex-wrap:wrap;gap:9px}.signal{padding:8px 11px;border:1px solid #e0e5ee;background:rgba(255,255,255,.7);border-radius:999px;font-size:11px;font-weight:800;color:#5e6b83}
+.exclusive{margin-top:30px;display:flex;gap:12px;align-items:center;color:#788398;font-size:11px}.exclusiveLine{width:42px;height:1px;background:#aeb8ca}
+
+/* 4D visual */
+.stage{height:500px;display:grid;place-items:center;perspective:1200px;position:relative}
+.orbitCore{width:300px;height:300px;position:relative;transform-style:preserve-3d;animation:drift 8s ease-in-out infinite}
+.coreSphere{position:absolute;inset:85px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:950;letter-spacing:.16em;font-size:17px;background:radial-gradient(circle at 32% 25%,#a1b1df 0,#6076b4 27%,#192845 69%,#0a1222 100%);box-shadow:0 0 90px rgba(97,119,180,.34),inset -28px -28px 55px rgba(0,0,0,.42),inset 12px 10px 25px rgba(255,255,255,.18);z-index:4}
+.orbit{position:absolute;border:1px solid rgba(91,111,168,.42);border-radius:50%;inset:25px}
+.o1{transform:rotateX(68deg) rotateY(18deg)}.o2{inset:5px;transform:rotateY(68deg) rotateZ(25deg)}.o3{inset:55px;transform:rotateX(68deg) rotateZ(72deg)}.o4{inset:95px;transform:rotateY(65deg)}
+.node{position:absolute;z-index:8;background:rgba(255,255,255,.92);border:1px solid #dce2ed;box-shadow:0 15px 35px rgba(16,28,53,.12);padding:8px 11px;border-radius:10px;font-size:9px;font-weight:950;letter-spacing:.06em;color:#34445f}
+.node1{top:14px;left:82px}.node2{right:-8px;top:145px}.node3{bottom:18px;left:75px}.node4{left:-13px;top:205px}.node5{right:55px;bottom:68px}
+.pulse{position:absolute;border-radius:50%;border:1px solid rgba(97,119,180,.25);animation:pulse 4s ease-out infinite}.p1{width:410px;height:410px}.p2{width:480px;height:480px;animation-delay:1.2s}
+@keyframes drift{50%{transform:rotateY(9deg) rotateX(4deg) translateY(-10px)}}@keyframes pulse{0%{opacity:.55;transform:scale(.88)}100%{opacity:0;transform:scale(1.2)}}
+
+/* feature strip */
+.featureStrip{max-width:1380px;margin:auto;padding:12px clamp(20px,6vw,90px) 85px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature{padding:22px;border:1px solid rgba(224,229,238,.95);background:rgba(255,255,255,.78);border-radius:18px;box-shadow:0 15px 45px rgba(16,28,53,.045)}
+.feature b{font-size:10px;color:#6879a7;letter-spacing:.14em}.feature h3{margin:11px 0 7px;font-size:17px}.feature p{margin:0;color:#748096;line-height:1.6;font-size:12px}
+.landingFooter{text-align:center;padding:24px;border-top:1px solid #e6eaf1;color:#8992a2;font-size:10px;letter-spacing:.08em}
+
+/* LOGIN */
+.login{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#eef2f8}
+.loginVisual{position:relative;overflow:hidden;background:linear-gradient(145deg,#0b1427,#1a2c4d 55%,#314d82);color:#fff;padding:clamp(35px,7vw,95px);display:flex;flex-direction:column;justify-content:center}
+.loginVisual:before{content:"";position:absolute;width:600px;height:600px;border:1px solid rgba(255,255,255,.08);border-radius:50%;left:-280px;top:-200px}.loginVisual:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-170px;bottom:-170px}
+.loginVisual .miniSphere{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#9eafe0,#5f76b3 32%,#0a1428 72%);box-shadow:0 0 70px rgba(113,134,193,.35),inset -22px -22px 42px rgba(0,0,0,.4);font-weight:950;letter-spacing:.16em;animation:drift 7s infinite ease-in-out;margin-bottom:48px;position:relative;z-index:2}
+.loginVisual h1{font-size:clamp(38px,4.2vw,58px);line-height:1;letter-spacing:-2px;max-width:650px;margin:13px 0 17px;position:relative;z-index:2}.loginVisual p{color:#cbd4e4;line-height:1.7;max-width:600px;position:relative;z-index:2}
+.loginVisual .eyebrow{color:#aab9d9}.loginSide{display:grid;place-items:center;padding:30px;background:linear-gradient(180deg,#f8faff,#eef2f8)}
+.loginCard{width:min(470px,90%);background:rgba(255,255,255,.94);border:1px solid #e0e5ee;border-radius:26px;padding:38px;box-shadow:var(--shadow)}
+.loginCard h2{font-size:34px;letter-spacing:-1.2px;margin:24px 0 7px}.loginCard .sub{color:#788398;font-size:13px;margin-bottom:28px}
+.roleGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 20px}.roleChoice{position:relative}.roleChoice input{position:absolute;opacity:0}.roleChoice label{display:block;border:1px solid #dfe4ed;border-radius:13px;padding:13px 7px;text-align:center;font-size:11px;font-weight:850;color:#657188;background:#fff;cursor:pointer}.roleChoice input:checked+label{border-color:#6578ad;background:#f0f3fa;color:#263b68;box-shadow:0 0 0 3px #e6eaf5}
+.field{margin:15px 0}.field label{font-size:11px;font-weight:900;color:#3b4860}.field input{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #d8deea;border-radius:11px;background:#fff;outline:0}.field input:focus{border-color:#6276ae;box-shadow:0 0 0 4px #edf1f9}.loginBottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.back{border:0;background:none;color:#64718a;font-size:12px;font-weight:800}.secureBadge{margin-top:20px;padding:12px;border-radius:12px;background:#f3f6fa;color:#788398;font-size:10px;line-height:1.5}.error{margin-top:12px;padding:11px;border-radius:10px;background:#fff0f0;color:#9a3e3e;font-size:11px}
+
+/* APP */
+.app{min-height:100vh;background:#f4f6fa}.topbar{height:72px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #e4e8ef;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}.topRight{display:flex;align-items:center;gap:8px}.rolePill{padding:8px 11px;border-radius:999px;background:#eef2fa;color:#4e6093;font-size:10px;font-weight:900}.logout{border:0;background:#f0f3f7;border-radius:10px;padding:9px 12px;font-weight:800;color:#556177}
+.appLayout{display:flex;min-height:calc(100vh - 72px)}.sidebar{width:235px;background:#fff;border-right:1px solid #e4e8ef;padding:18px 12px}.sideTitle{padding:9px 11px 13px;color:#9aa2b0;font-size:9px;font-weight:950;letter-spacing:.15em}.navBtn{width:100%;border:0;background:none;color:#68758a;text-align:left;padding:12px;border-radius:10px;margin:2px 0;font-size:12px;font-weight:700}.navBtn:hover,.navBtn.active{background:#eff2f8;color:#17233c;font-weight:900}.navIcon{display:inline-block;width:27px;color:#7282aa}.main{width:100%;max-width:1500px;margin:auto;padding:34px}
+.pageHead{margin-bottom:22px}.pageHead h1{font-size:38px;letter-spacing:-1.3px;margin:7px 0}.pageHead p{color:#6e7a90;max-width:820px;line-height:1.65}
+.banner{background:linear-gradient(135deg,#101c35,#2c477a);color:#fff;border-radius:23px;padding:34px;display:grid;grid-template-columns:1.45fr .55fr;gap:20px;align-items:center;box-shadow:0 25px 60px rgba(16,28,53,.13)}.banner h1{font-size:39px;letter-spacing:-1.5px;margin:8px 0 13px}.banner p{color:#d2daea;line-height:1.65;max-width:760px}.bannerOrb{display:grid;place-items:center}.bannerOrb div{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#a5b4df,#6178b6 32%,#091327 72%);box-shadow:0 0 60px rgba(113,134,193,.28),inset -20px -20px 38px rgba(0,0,0,.38);font-weight:950;letter-spacing:.15em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.card{background:#fff;border:1px solid #e2e7ef;border-radius:18px;padding:21px}.card h3{margin:7px 0}.card p{color:#707c91;line-height:1.62;font-size:13px}.card .tag{font-size:9px;letter-spacing:.15em;color:#6b7bab;font-weight:950}
+.twoCol{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;margin-top:15px}.panel{background:#fff;border:1px solid #e2e7ef;border-radius:18px;padding:22px}.panel h2,.panel h3{margin-top:0}.panel p{color:#6f7b91;line-height:1.65}.clean{padding-left:18px;color:#68758b;line-height:2}
+.taskHeader{display:flex;justify-content:space-between;gap:18px;align-items:start}.taskLabel{font-size:10px;letter-spacing:.15em;color:#6a78a0;font-weight:950}.taskHeader h1{font-size:35px;margin:7px 0}.taskMeta{font-size:11px;color:#7e889a}.taskBadge{padding:10px 12px;background:#f0f3f8;border-radius:11px;font-size:10px;font-weight:900;white-space:nowrap}
+.taskGrid{display:grid;grid-template-columns:1fr 320px;gap:15px;margin-top:15px}.prompt{background:#f6f8fb;border:1px solid #e6eaf1;padding:15px;border-radius:12px;color:#56637a;line-height:1.65;font-size:13px}.response{width:100%;min-height:300px;border:1px solid #d9dfeb;border-radius:13px;padding:15px;resize:vertical;outline:0;margin-top:12px}.response:focus{border-color:#6478b0;box-shadow:0 0 0 4px #edf1f9}.compose{display:flex;justify-content:space-between;color:#8992a2;font-size:10px;margin:8px 0 12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.hint{margin-top:12px;background:#f1f4fc;border-left:4px solid #667bb4;border-radius:9px;padding:13px;color:#58667e;font-size:12px;line-height:1.6}
+.agentGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.agentCard{background:#fff;border:1px solid #e2e7ef;border-radius:17px;padding:21px}.agentStatus{font-size:9px;letter-spacing:.15em;color:#43805e;font-weight:950}.agentCard p{color:#6e7a90;font-size:12px;line-height:1.65}.agentFlow{margin-top:15px;background:#fff;border:1px solid #e2e7ef;border-radius:17px;padding:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flowStep{padding:9px 11px;background:#f1f4f9;border-radius:9px;font-size:10px;font-weight:900;color:#56637a}
+.tableLike{display:grid;gap:8px}.row{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:10px;padding:13px;border:1px solid #e6eaf0;border-radius:11px;background:#fff;font-size:11px}.row.head{background:#f3f5f9;color:#778297;font-weight:900}.emptyState{padding:35px;text-align:center;background:#fff;border:1px dashed #d7deea;border-radius:17px;color:#778297}
+.planForm label{display:block;font-size:11px;font-weight:900;color:#425069;margin:15px 0}.planForm input,.planForm textarea{width:100%;margin-top:7px;padding:12px;border:1px solid #d9dfeb;border-radius:10px;outline:0}.planForm textarea{min-height:120px;resize:vertical}
+.notice{padding:12px;border-radius:10px;background:#eef7f1;color:#3d7051;font-size:11px;margin-top:12px}
+@media(max-width:980px){.landingHero,.login{grid-template-columns:1fr}.stage{height:410px}.featureStrip,.cards{grid-template-columns:1fr 1fr}.sidebar{width:205px}.banner,.twoCol,.taskGrid{grid-template-columns:1fr}.agentGrid{grid-template-columns:1fr}}
+@media(max-width:640px){.landingNav{padding:0 18px}.landingHero{padding:55px 20px 30px}.heroCopy h1{letter-spacing:-2.5px}.featureStrip,.cards{grid-template-columns:1fr}.loginVisual{min-height:460px;padding:40px}.loginCard{padding:27px}.sidebar{display:none}.main{padding:18px}.roleGrid{grid-template-columns:1fr}.taskHeader{display:block}.taskBadge{display:inline-block;margin-top:8px}}
+</style>
+</head>
+<body>
+
+<section id="landing" class="landing">
+  <nav class="landingNav">
+    <div class="brand"><div class="brandMark">M</div><div class="brandText"><b>MAILE</b><small>Multi-Agent Intelligent Learning Environment</small></div></div>
+    <button class="navCta" id="openLogin">Enter MAILE</button>
+  </nav>
+
+  <div class="landingHero">
+    <div class="heroCopy">
+      <div class="eyebrow">MULTI-AGENT AI · ENGLISH LEARNING · ADAPTIVE SUPPORT</div>
+      <h1>An intelligent learning environment that <em>responds to how you learn.</em></h1>
+      <p>MAILE coordinates specialist AI agents to interpret learning evidence, adjust English-language scaffolding, generate formative assessment and actionable feedback, and support goal setting, monitoring, reflection, and increasingly independent learning.</p>
+      <div class="heroActions">
+        <button class="primary" id="heroLogin">Enter the environment →</button>
+        <button class="secondary" id="explore">Explore MAILE</button>
+      </div>
+      <div class="signalRow">
+        <span class="signal">Adaptive scaffolding</span>
+        <span class="signal">Formative assessment</span>
+        <span class="signal">Feedback intelligence</span>
+        <span class="signal">Self-regulated learning</span>
+      </div>
+      <div class="exclusive"><span class="exclusiveLine"></span> A coordinated learning environment, not a single chatbot.</div>
+    </div>
+    <div class="stage">
+      <div class="pulse p1"></div><div class="pulse p2"></div>
+      <div class="orbitCore">
+        <div class="coreSphere">MAILE</div>
+        <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit o4"></div>
+        <span class="node node1">DIAGNOSE</span><span class="node node2">SCAFFOLD</span><span class="node node3">ASSESS</span><span class="node node4">FEEDBACK</span><span class="node node5">REGULATE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="featureStrip" id="environment">
+    <article class="feature"><b>01 · DIAGNOSE</b><h3>Understand the learner</h3><p>Interpret task performance, recurring difficulties, learning goals, and interaction evidence before deciding what support is appropriate.</p></article>
+    <article class="feature"><b>02 · ADAPT</b><h3>Adjust the support</h3><p>Provide prompts, cues, models, guided explanations, or targeted language support while avoiding unnecessary dependence on AI.</p></article>
+    <article class="feature"><b>03 · ASSESS</b><h3>Make progress visible</h3><p>Turn learner responses into formative evidence, specific feedback, revision priorities, and next learning actions.</p></article>
+    <article class="feature"><b>04 · REGULATE</b><h3>Build independence</h3><p>Support goal setting, strategy selection, monitoring, reflection, and deliberate decisions about when assistance should fade.</p></article>
+  </div>
+  <footer class="landingFooter">MAILE · MULTI-AGENT INTELLIGENT LEARNING ENVIRONMENT</footer>
+</section>
+
+<section id="login" class="login hidden">
+  <div class="loginVisual">
+    <div class="miniSphere">MAILE</div>
+    <div class="eyebrow">WELCOME TO MAILE</div>
+    <h1>One environment.<br>Different learning roles.</h1>
+    <p>Choose your workspace. Each role receives a focused environment appropriate to its learning, teaching, or administrative responsibilities.</p>
+  </div>
+  <div class="loginSide">
+    <div class="loginCard">
+      <div class="brand"><div class="brandMark">M</div><div class="brandText"><b>MAILE</b><small>Role-based access</small></div></div>
+      <h2>Sign in</h2>
+      <div class="sub">Continue to your MAILE workspace.</div>
+
+      <div class="roleGrid">
+        <div class="roleChoice"><input type="radio" name="role" id="rStudent" value="student" checked><label for="rStudent">Student</label></div>
+        <div class="roleChoice"><input type="radio" name="role" id="rLecturer" value="lecturer"><label for="rLecturer">Lecturer</label></div>
+        <div class="roleChoice"><input type="radio" name="role" id="rAdmin" value="admin"><label for="rAdmin">Admin</label></div>
+      </div>
+
+      <div class="field"><label for="user">Username / ID</label><input id="user" autocomplete="username" placeholder="Enter your username"></div>
+      <div class="field"><label for="pass">Password / PIN</label><input id="pass" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+      <button id="loginBtn" class="primary" style="width:100%;margin-top:4px">Continue →</button>
+      <div id="loginError" class="error hidden"></div>
+      <div class="loginBottom"><button class="back" id="backBtn">← Back to landing</button><span style="font-size:10px;color:#8a93a3">MAILE access</span></div>
+      <div class="secureBadge">Your role determines the workspace shown after sign-in. Administrative authentication is restricted and should be moved to secure server-side authentication before real participant deployment.</div>
+    </div>
+  </div>
+</section>
+
+<section id="app" class="app hidden">
+  <header class="topbar">
+    <div class="brand"><div class="brandMark">M</div><div class="brandText"><b>MAILE</b><small>Multi-Agent Intelligent Learning Environment</small></div></div>
+    <div class="topRight"><span id="rolePill" class="rolePill"></span><button id="logout" class="logout">Sign out</button></div>
+  </header>
+  <div class="appLayout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main"></main>
+  </div>
+</section>
+
+<script>
+const ADMIN_TOKEN="MjAyNg==";
+const AGENTS=[
+ ["Diagnostic Agent","Interprets learner performance, recurring errors, task demands, prior attempts, and goals to identify what type of difficulty is most relevant."],
+ ["English Scaffolding Agent","Selects an appropriate support level and provides prompts, cues, models, guided explanations, or targeted language support with a planned path toward fading."],
+ ["Formative Assessment Agent","Evaluates responses against task-specific criteria such as task fulfilment, accuracy, relevance, specificity, coherence, and evidence use."],
+ ["Adaptive Feedback Agent","Converts assessment evidence into concise, actionable feedback and identifies the highest-value revision priority."],
+ ["Metacognitive Agent","Supports goal setting, strategy choice, monitoring, reflection, self-evaluation, and decisions about when to seek or reduce AI assistance."],
+ ["Orchestrator Agent","Coordinates the specialist agents around a shared learner state and selects the next pedagogical action rather than returning an isolated chatbot response."]
+];
+const TASKS=[
+ ["Academic Claims and Evidence","Explain how evidence should support an academic claim. Develop a clear claim, select relevant evidence, and explain why the evidence supports the claim.","Academic argumentation · Evidence use"],
+ ["Academic Vocabulary in Context","Write a coherent academic paragraph using evidence, limitation, implication, and consistent accurately in meaningful context.","Academic vocabulary · Written expression"],
+ ["Interpreting Research Findings","Explain what can and cannot be concluded when improvement is observed within one group but there is no statistically significant difference between groups.","Reading · Critical interpretation"],
+ ["Revision Through Feedback","Revise an academic explanation so that claims are supported by specific evidence and the relationship between evidence and reasoning is explicit.","Writing · Revision"],
+ ["Academic Argument","Construct a balanced argument about how formative assessment can support learner autonomy. Include a benefit, a condition, and a limitation.","Academic writing · Argumentation"],
+ ["Reading Inference","Make one justified inference from evidence about learner revision behaviour and distinguish the inference from what is directly observed.","Reading · Inference"],
+ ["Metacognitive Planning","Describe a practical strategy for monitoring whether an English-learning strategy is working and explain how the learner should adjust it.","Self-regulated learning"],
+ ["Integrated Performance","Explain how adaptive scaffolding, formative assessment, feedback uptake, and self-regulated learning can interact within an English-learning process.","Integrated English proficiency"]
+];
+const COURSES=[
+ ["Academic English & Argumentation","Claims, evidence, reasoning, synthesis, precision, and revision."],
+ ["Adaptive Reading & Inference","Main ideas, evidence, inference, interpretation, and evaluation."],
+ ["Academic Writing & Revision","Paragraph development, coherence, precision, feedback uptake, and revision."],
+ ["Self-Regulated English Learning","Goals, strategies, monitoring, reflection, and deliberate AI-use decisions."]
+];
+
+let state=JSON.parse(localStorage.getItem("maile_live_state")||"null")||{task:0,scaffold:2,proficiency:0,srl:0,history:[],goal:"",strategy:"",criterion:""};
+let role=localStorage.getItem("maile_role")||"";
+let username=localStorage.getItem("maile_user")||"";
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("maile_live_state",JSON.stringify(state))}
+function selectedRole(){return document.querySelector('input[name="role"]:checked').value}
+function goLogin(){$("landing").classList.add("hidden");$("login").classList.remove("hidden");window.scrollTo(0,0)}
+$("openLogin").onclick=goLogin;$("heroLogin").onclick=goLogin;
+$("backBtn").onclick=()=>{$("login").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0)}
+$("explore").onclick=()=>document.getElementById("environment").scrollIntoView({behavior:"smooth"});
+
+function revealApp(){
+ $("landing").classList.add("hidden");$("login").classList.add("hidden");$("app").classList.remove("hidden");
+ $("rolePill").textContent=role==="admin"?"Admin":role==="lecturer"?"Lecturer":"Student";
+ buildNav();showPage("dashboard");window.scrollTo(0,0);
+}
+function buildNav(){
+ const nav=role==="student"
+ ? [["dashboard","⌂","Overview"],["studio","◈","Learning Studio"],["courses","▣","Learning Pathways"],["assessment","✓","Formative Assessment"],["srl","◎","Self-Regulated Learning"],["agents","◉","AI Agent Console"],["history","◷","Learning History"]]
+ : role==="lecturer"
+ ? [["dashboard","⌂","Teaching Overview"],["classes","◫","Learning Spaces"],["learners","◌","Learner Monitoring"],["assessment","✓","Assessment"],["analytics","◈","Learning Analytics"],["agents","◉","AI Agent Console"]]
+ : [["dashboard","⌂","System Overview"],["users","◌","Access Management"],["content","▣","Content Governance"],["analytics","◈","System Analytics"],["agents","◉","AI Agent Console"],["governance","◇","Governance & Audit"],["settings","⚙","System Settings"]];
+ $("sidebar").innerHTML="<div class='sideTitle'>MAILE WORKSPACE</div>"+nav.map((n,i)=>`<button class='navBtn ${i===0?"active":""}' data-page='${n[0]}'><span class='navIcon'>${n[1]}</span>${n[2]}</button>`).join("");
+ document.querySelectorAll(".navBtn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+}
+function showPage(p){
+ document.querySelectorAll(".navBtn").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+ $("main").innerHTML=role==="student"?studentPage(p):role==="lecturer"?lecturerPage(p):adminPage(p);
+ bindPage();
+}
+function head(k,t,d){return `<div class='pageHead'><div class='eyebrow'>${k}</div><h1>${t}</h1><p>${d}</p></div>`}
+function banner(roleName,title,text,action){
+ return `<div class='banner'><div><div class='eyebrow' style='color:#aebde0'>${roleName.toUpperCase()} WORKSPACE</div><h1>${title}</h1><p>${text}</p><button class='primary' data-jump='${action}'>Continue →</button></div><div class='bannerOrb'><div>MAILE</div></div></div>`
+}
+function studentPage(p){
+ if(p==="dashboard")return banner("Student","Your learning environment adapts around evidence.","Work through English-learning tasks, receive targeted scaffolding, inspect formative feedback, and reflect on the strategies that help you become more independent.","studio")+`<div class='cards'>
+ <article class='card'><span class='tag'>LEARNING STUDIO</span><h3>Adaptive task support</h3><p>Begin with an authentic English-learning task. MAILE can provide a limited prompt or guided support when your performance indicates that assistance is useful.</p></article>
+ <article class='card'><span class='tag'>ASSESSMENT</span><h3>Formative evidence</h3><p>Assessment focuses on what the task requires and turns your response into specific revision priorities rather than a score alone.</p></article>
+ <article class='card'><span class='tag'>SELF-REGULATION</span><h3>Build learning independence</h3><p>Set a goal, select a strategy, monitor evidence, reflect on what worked, and decide whether AI support should be increased or reduced.</p></article></div>
+ <div class='twoCol'><div class='panel'><h3>Current learning focus</h3><p><b>${TASKS[state.task][0]}</b></p><p>${TASKS[state.task][1]}</p><button class='secondary' data-jump='studio'>Open current task</button></div><div class='panel'><h3>How MAILE coordinates support</h3><ul class='clean'><li>Observe your task evidence</li><li>Diagnose the learning need</li><li>Choose the least intrusive useful support</li><li>Assess the response and revision</li><li>Support reflection and the next decision</li></ul></div></div>`;
+ if(p==="studio")return studio();
+ if(p==="courses")return head("LEARNING PATHWAYS","English learning pathways","Move through structured pathways that connect language performance, formative evidence, feedback, and self-regulated learning.")+`<div class='cards'>${COURSES.map((c,i)=>`<article class='card'><span class='tag'>PATHWAY</span><h3>${c[0]}</h3><p>${c[1]}</p><button class='secondary' data-course='${i}'>Open pathway</button></article>`).join("")}</div><div class='panel' style='margin-top:15px'><h3>Pathway principle</h3><p>MAILE treats language learning as an iterative process. Tasks generate evidence; evidence informs scaffolding and feedback; revision and reflection inform the next learning action.</p></div>`;
+ if(p==="assessment")return assessment();
+ if(p==="srl")return srl();
+ if(p==="agents")return agents();
+ if(p==="history")return history();
+}
+function studio(){
+ const t=TASKS[state.task];
+ return `<div class='taskHeader'><div><div class='taskLabel'>LEARNING STUDIO · ${t[2]}</div><h1>${t[0]}</h1><div class='taskMeta'>Complete the task in your own words. MAILE support is designed to scaffold thinking, not replace your response.</div></div><div class='taskBadge'>Adaptive learning task</div></div>
+ <div class='taskGrid'><div class='panel'><div class='prompt'><b>Task</b><br>${t[1]}</div><textarea id='response' class='response' placeholder='Write your response here...'></textarea><div class='compose'><span id='words'>0 words</span><span id='readiness'>Ready</span></div><div class='actions'><button class='secondary' id='hint'>Request adaptive hint</button><button class='primary' id='submit'>Submit for formative assessment</button></div><div id='hintBox' class='hint hidden'></div><div id='feedbackBox'></div></div>
+ <div class='panel'><div class='taskLabel'>CURRENT SUPPORT</div><h3>Scaffolding level</h3><p>${state.scaffold===1?"Minimal support. Try independently before requesting help.":state.scaffold===2?"Prompt support. Identify the task requirement, your main idea, and the evidence you will use.":state.scaffold===3?"Guided support. Separate claim, evidence, and reasoning, then connect them explicitly.":"High support. Use a clear structure while keeping the language and final response your own."}</p><div style='display:flex;gap:5px;margin:15px 0'>${[1,2,3,4].map(n=>`<span style='height:8px;flex:1;border-radius:8px;background:${n<=state.scaffold?"#6376ad":"#e5e9f0"}'></span>`).join("")}</div><h3>Learning objective</h3><p>${t[2]}</p><h3>AI-use principle</h3><p>Support should fade when evidence shows increasing independent performance.</p></div></div>`;
+}
+function assessment(){
+ const h=state.history[0];
+ return head("FORMATIVE ASSESSMENT","Evidence of learning","MAILE converts learner responses into task-specific evidence and actionable feedback. Assessment is formative: its purpose is to improve the next performance.")+
+ (h?`<div class='twoCol'><div class='panel'><div class='eyebrow'>LATEST EVIDENCE</div><h2>${h.score} / 100</h2><p><b>${h.task}</b></p><p>${h.feedback}</p></div><div class='panel'><h3>Next learning action</h3><p>${h.score>=75?"Refine precision and evidence linkage, then attempt the next task with less support.":"Clarify the central idea, improve evidence selection, and explain the relationship between evidence and the claim before progressing."}</p><button class='primary' data-jump='studio'>Return to learning</button></div></div>`:`<div class='emptyState'><h3>No assessment evidence yet</h3><p>Complete a task in the Learning Studio. Your formative evidence and next learning action will appear here.</p><button class='primary' data-jump='studio'>Open Learning Studio</button></div>`);
+}
+function srl(){
+ return head("SELF-REGULATED LEARNING","Plan · Monitor · Reflect · Adjust","The metacognitive layer helps learners make deliberate decisions about goals, strategies, evidence, reflection, and AI assistance.")+
+ `<div class='twoCol'><div class='panel planForm'><h3>Learning plan</h3><label>Goal<input id='goal' value='${esc(state.goal)}' placeholder='What do you want to improve?'></label><label>Strategy<input id='strategy' value='${esc(state.strategy)}' placeholder='What will you do to improve it?'></label><label>Evidence to monitor<input id='criterion' value='${esc(state.criterion)}' placeholder='What will tell you the strategy is working?'></label><button class='primary' id='savePlan'>Save learning plan</button><div id='planNotice' class='notice hidden'></div></div>
+ <div class='panel'><h3>The MAILE SRL cycle</h3><ul class='clean'><li><b>Plan:</b> define a meaningful language-learning goal.</li><li><b>Monitor:</b> inspect evidence from your performance and feedback.</li><li><b>Reflect:</b> judge whether your strategy helped.</li><li><b>Adjust:</b> change strategy, task approach, or support level.</li></ul></div></div>`;
+}
+function agents(){
+ return head("AI AGENT CONSOLE","Beyond the single chatbot","MAILE separates specialist functions and coordinates them around a shared learner state. Each agent has a defined pedagogical responsibility.")+
+ `<div class='agentGrid'>${AGENTS.map(a=>`<article class='agentCard'><div class='agentStatus'>SPECIALIST AGENT · READY</div><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join("")}</div>
+ <div class='agentFlow'>${["Observe","Diagnose","Scaffold","Assess","Feedback","Reflect","Adapt"].map((x,i)=>(i?`<span style='color:#9aa3b1'>→</span>`:"")+`<span class='flowStep'>${x}</span>`).join("")}</div>`;
+}
+function history(){
+ return head("LEARNING HISTORY","Your learning trajectory","Completed learning cycles, formative evidence, and feedback priorities remain available so progress can be interpreted over time.")+
+ (state.history.length?`<div class='tableLike'>${state.history.map((h,i)=>`<div class='row'><span><b>${esc(h.task)}</b><small style='display:block;color:#8791a2;margin-top:4px'>Learning cycle ${i+1}</small></span><span>Score<br><b>${h.score}</b></span><span>Feedback<br><b>Recorded</b></span></div>`).join("")}</div>`:`<div class='emptyState'><h3>Your history will appear here</h3><p>After completing a learning task, MAILE will record the learning cycle and formative evidence in this workspace.</p></div>`);
+}
+function lecturerPage(p){
+ if(p==="dashboard")return banner("Lecturer","See the learning process, not only the result.","MAILE provides a teaching workspace for designing learning activities, reviewing formative evidence, monitoring patterns, and deciding where human intervention is most useful.","analytics")+`<div class='cards'><article class='card'><span class='tag'>LEARNING SPACES</span><h3>Plan and organise instruction</h3><p>Structure learning activities, objectives, tasks, rubrics, and pathways without exposing private participant information.</p></article><article class='card'><span class='tag'>LEARNER MONITORING</span><h3>Inspect patterns</h3><p>Review performance evidence, feedback uptake, recurring difficulties, and scaffolding trajectories to guide teaching decisions.</p></article><article class='card'><span class='tag'>HUMAN OVERSIGHT</span><h3>Retain lecturer judgement</h3><p>AI provides decision support. Lecturers remain responsible for moderation, instructional decisions, and consequential assessment.</p></article></div>`;
+ if(p==="classes")return head("LEARNING SPACES","Teaching and learning spaces","Create or manage learning spaces, objectives, activities, and task sequences. Participant counts are intentionally not displayed in this interface.")+`<div class='cards'><article class='card'><span class='tag'>SPACE</span><h3>Academic English</h3><p>Argumentation, evidence, academic vocabulary, and revision.</p><button class='secondary'>Open space</button></article><article class='card'><span class='tag'>SPACE</span><h3>Reading & Inference</h3><p>Evidence interpretation, inference, evaluation, and critical reading.</p><button class='secondary'>Open space</button></article><article class='card'><span class='tag'>SPACE</span><h3>Self-Regulated Learning</h3><p>Goal setting, monitoring, reflection, and strategic learning.</p><button class='secondary'>Open space</button></article></div>`;
+ if(p==="learners")return head("LEARNER MONITORING","Evidence-based learner monitoring","Review learner-level patterns using coded participant identifiers in the protected research system. This interface does not display personal user counts or lecturer counts.")+`<div class='emptyState'><h3>Protected learner evidence</h3><p>Connect this module to the secure research database to retrieve authorised, pseudonymised learner records. No fabricated participant records are displayed.</p></div>`;
+ if(p==="assessment")return head("ASSESSMENT","Formative assessment management","Create criteria, review task-specific evidence, moderate AI feedback, and identify where additional instructional support is warranted.")+`<div class='twoCol'><div class='panel'><h3>Assessment dimensions</h3><ul class='clean'><li>Task fulfilment</li><li>Accuracy and language control</li><li>Relevance and specificity</li><li>Coherence and reasoning</li><li>Evidence use</li><li>Feedback uptake and revision</li></ul></div><div class='panel'><h3>Moderation principle</h3><p>AI-generated formative feedback should remain reviewable. Lecturer judgement is required for high-stakes or consequential decisions.</p></div></div>`;
+ if(p==="analytics")return analytics("Learning analytics","Use process evidence to understand learning trajectories, support needs, feedback uptake, and changes in learner independence. No user or lecturer counts are shown.");
+ if(p==="agents")return agents();
+}
+function adminPage(p){
+ if(p==="dashboard")return banner("Admin","Govern the MAILE environment.","Manage access, content, AI-agent configuration, auditability, privacy controls, and deployment settings. No user or lecturer counts are exposed in this interface.","governance")+`<div class='cards'><article class='card'><span class='tag'>ACCESS</span><h3>Role-based permissions</h3><p>Control Student, Lecturer, and Admin capabilities through protected authentication and least-privilege access.</p></article><article class='card'><span class='tag'>AI GOVERNANCE</span><h3>Agent oversight</h3><p>Track agent roles, prompts, model versions, decision traces, and escalation rules.</p></article><article class='card'><span class='tag'>RESEARCH</span><h3>Data governance</h3><p>Maintain pseudonymisation, auditability, retention, export, and controlled access for research data.</p></article></div>`;
+ if(p==="users")return head("ACCESS MANAGEMENT","Role-based access","Configure account permissions and role policies through a protected backend. No fabricated user records are displayed.")+`<div class='emptyState'><h3>Protected access registry</h3><p>Connect the secure authentication service here. The public GitHub Pages interface intentionally contains no participant or lecturer lists.</p></div>`;
+ if(p==="content")return head("CONTENT GOVERNANCE","Learning content and AI rules","Manage pathways, learning objectives, task banks, rubrics, and the instructional rules that guide the specialist agents.")+`<div class='cards'>${COURSES.map(c=>`<article class='card'><span class='tag'>PATHWAY</span><h3>${c[0]}</h3><p>${c[1]}</p><button class='secondary'>Manage content</button></article>`).join("")}</div>`;
+ if(p==="analytics")return analytics("System analytics","Monitor service activity, learning-process evidence, agent coordination, and governance events without exposing fabricated user or lecturer totals.");
+ if(p==="agents")return agents();
+ if(p==="governance")return head("GOVERNANCE & AUDIT","Research and AI governance","The production system should preserve traceability of access, agent configuration, feedback generation, human moderation, and research-data handling.")+`<div class='twoCol'><div class='panel'><h3>Data controls</h3><ul class='clean'><li>Pseudonymised participant identifiers</li><li>Role-based access</li><li>Controlled data export</li><li>Retention and deletion rules</li><li>Research audit trail</li></ul></div><div class='panel'><h3>AI oversight</h3><ul class='clean'><li>Agent prompt/version tracking</li><li>Model and endpoint records</li><li>Scaffolding decision trace</li><li>Feedback review and escalation</li><li>Human oversight for consequential decisions</li></ul></div></div>`;
+ if(p==="settings")return head("SYSTEM SETTINGS","Deployment configuration","Configure secure authentication, backend AI services, database connections, model versions, logging, privacy controls, and research-study parameters in the protected deployment environment.")+`<div class='emptyState'><h3>Protected configuration</h3><p>These settings must be connected to a server-side administration layer. They are intentionally not stored as public client-side secrets.</p></div>`;
+}
+function analytics(title,desc){return head("ANALYTICS",title,desc)+`<div class='cards'><article class='card'><span class='tag'>LEARNING</span><h3>Performance trajectory</h3><p>Track change across learning cycles rather than relying on one end-point score.</p></article><article class='card'><span class='tag'>FEEDBACK</span><h3>Feedback uptake</h3><p>Inspect whether learners act on feedback through revision and subsequent performance.</p></article><article class='card'><span class='tag'>ADAPTATION</span><h3>Scaffolding trajectory</h3><p>Examine whether support is appropriately increased during difficulty and faded as independence improves.</p></article></div><div class='panel' style='margin-top:15px'><h3>Evidence model</h3><p>MAILE analytics should combine task performance, scaffolding requests, feedback uptake, revision behaviour, reflection evidence, and learner goals. The production version should retrieve these records from the protected research database.</p></div>`}
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function bindPage(){
+ document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>showPage(b.dataset.jump));
+ document.querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>showPage("studio"));
+ const r=$("response");
+ if(r){
+  r.oninput=()=>{$("words").textContent=(r.value.trim()?r.value.trim().split(/\s+/).length:0)+" words";$("readiness").textContent=r.value.trim().length>80?"Ready for assessment":"Developing"};
+  $("hint").onclick=()=>{$("hintBox").classList.remove("hidden");$("hintBox").innerHTML="<b>Adaptive hint:</b> identify the task requirement first. Then formulate your own central idea, select relevant evidence, and explain the relationship between the evidence and your point. Keep the final response in your own words.";};
+  $("submit").onclick=submitTask;
+ }
+ const savePlan=$("savePlan");if(savePlan)savePlan.onclick=()=>{state.goal=$("goal").value.trim();state.strategy=$("strategy").value.trim();state.criterion=$("criterion").value.trim();save();$("planNotice").textContent="Learning plan saved. The metacognitive layer can use it when interpreting the next learning cycle.";$("planNotice").classList.remove("hidden")};
+}
+function submitTask(){
+ const text=$("response").value.trim();const words=text?text.split(/\s+/).length:0;
+ if(words<20){$("feedbackBox").innerHTML="<div class='error'>Please provide a substantive response before requesting formative assessment.</div>";return}
+ const evidence=/evidence|example|study|data|finding|source/i.test(text);
+ const reasoning=/because|therefore|supports|shows|demonstrates|suggests/i.test(text);
+ const alignment=/claim|argue|explain|suggest|evidence|reason/i.test(text);
+ let score=Math.min(100,Math.round(40+Math.min(words,140)*.22+(evidence?15:0)+(reasoning?15:0)+(alignment?15:0)));
+ const feedback=score>=75?"Your response addresses the central task. The next priority is precision: strengthen the connection between the main point and the evidence and remove any unsupported generalisation.":"Your response needs stronger alignment with the task. Clarify the central point, select specific evidence, and explain explicitly how the evidence supports your reasoning.";
+ state.history.unshift({task:TASKS[state.task][0],score,feedback});state.proficiency=Math.min(100,state.proficiency+(score>=75?1:0));state.task=(state.task+1)%TASKS.length;state.scaffold=Math.max(1,score>=82?state.scaffold-1:state.scaffold);save();
+ $("feedbackBox").innerHTML=`<div class='panel' style='margin-top:14px;background:#f7f9fc'><div class='eyebrow'>FORMATIVE ASSESSMENT</div><h2>${score} / 100</h2><p>${feedback}</p><button class='primary' id='nextTask'>Continue to next learning cycle →</button></div>`;
+ $("nextTask").onclick=()=>showPage("studio");
+}
+function login(){
+ const u=$("user").value.trim(),p=$("pass").value,selected=selectedRole();
+ $("loginError").classList.add("hidden");
+ if(!u||!p){$("loginError").textContent="Enter your username and password to continue.";$("loginError").classList.remove("hidden");return}
+ if(selected==="admin" && p!==atob(ADMIN_TOKEN)){ $("loginError").textContent="Administrative access could not be verified.";$("loginError").classList.remove("hidden");return}
+ role=selected;username=u;localStorage.setItem("maile_role",role);localStorage.setItem("maile_user",username);revealApp();
+}
+$("loginBtn").onclick=login;$("pass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("logout").onclick=()=>{role="";username="";localStorage.removeItem("maile_role");localStorage.removeItem("maile_user");$("app").classList.add("hidden");$("login").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0)};
+if(role){revealApp()}
+</script>
+</body>
+</html>
