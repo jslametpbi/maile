@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAILE | Multi-Agent Intelligent Learning Environment</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="landing" class="landing">
+<header class="landingbar"><div class="brand"><div class="logo3d">M</div><div><b>MAILE</b><small>Multi-Agent Intelligent Learning Environment</small></div></div><button id="landingLogin" class="primary">Sign in</button></header>
+<div class="landinghero">
+<div class="heroCopy"><span class="eyebrow">AI-POWERED ENGLISH LEARNING</span><h1>Learning that adapts<br><em>with you.</em></h1><p>MAILE coordinates specialist AI agents to diagnose learning needs, adapt English-language scaffolding, provide formative assessment, and strengthen self-regulated learning.</p>
+<div class="heroActions"><button class="primary" id="startLogin">Enter MAILE →</button><button class="secondary" id="exploreBtn">Explore environment</button></div>
+<div class="trust"><span>● Adaptive scaffolding</span><span>● Formative assessment</span><span>● Self-regulated learning</span></div></div>
+<div class="visual4d"><div class="orb"><div class="orbCore">MAILE</div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><span class="node n1">AI</span><span class="node n2">ASSESS</span><span class="node n3">SRL</span><span class="node n4">FEEDBACK</span></div></div>
+</div>
+<div class="features"><article><b>01</b><h3>Diagnose</h3><p>Identify learner strengths, needs, and recurring performance patterns.</p></article><article><b>02</b><h3>Adapt</h3><p>Adjust scaffolding intensity according to learner performance.</p></article><article><b>03</b><h3>Assess</h3><p>Deliver formative feedback and actionable next steps.</p></article><article><b>04</b><h3>Regulate</h3><p>Support goal setting, monitoring, reflection, and independence.</p></article></div>
+<footer>MAILE · Multi-Agent Intelligent Learning Environment</footer>
+</div>
+
+<div id="login" class="loginpage hidden"><div class="loginVisual"><div class="mini4d"><div>MAILE</div></div><div><span class="eyebrow">WELCOME BACK</span><h1>Enter your learning environment.</h1><p>Select your role to continue.</p></div></div>
+<div class="loginCard"><div class="brand"><div class="logo3d">M</div><div><b>MAILE</b><small>Secure role-based access</small></div></div><h2>Sign in</h2><label>Role<select id="role"><option value="student">Student</option><option value="lecturer">Lecturer</option><option value="admin">Admin</option></select></label><label>Username / ID<input id="username" placeholder="Enter your ID"></label><label>Password<input id="password" type="password" placeholder="Enter password"></label><button id="loginBtn" class="primary wide">Continue →</button><button id="backLanding" class="linkbtn">← Back to MAILE</button><small class="demoNote">Prototype access: any non-empty ID/password is accepted. Replace with secure authentication before research deployment.</small></div></div>
+
+<div id="app" class="hidden">
+<header class="topbar"><div class="brand"><div class="logo3d">M</div><div><b>MAILE</b><small>Multi-Agent Intelligent Learning Environment</small></div></div><div class="topright"><span id="roleBadge" class="pill"></span><span id="mode" class="pill">Local mode</span><button id="logout" class="iconbtn">↪</button></div></header>
+<div class="layout"><aside class="sidebar" id="sidebar"></aside><main id="main"></main></div></div>
+<script src="app.js"></script></body></html>
